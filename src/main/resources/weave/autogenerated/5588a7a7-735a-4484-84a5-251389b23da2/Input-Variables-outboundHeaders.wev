@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_5588a7a7_735a_4484_84a5_251389b23da2_Input_Variables_outboundHeaders = {|  |}
+

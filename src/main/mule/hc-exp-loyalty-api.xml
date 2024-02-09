@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:tls="http://www.mulesoft.org/schema/mule/tls" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:tracking="http://www.mulesoft.org/schema/mule/ee/tracking" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd 
+http://www.mulesoft.org/schema/mule/ee/tracking http://www.mulesoft.org/schema/mule/ee/tracking/current/mule-tracking-ee.xsd
+http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd">
+    <http:listener-config name="hc-exp-loyalty-api-httpListenerConfig">
+        <http:listener-connection host="0.0.0.0" port="${https.port}" protocol="HTTPS">
+			<tls:context >
+				<tls:key-store path="server-keystore.jks" alias="mule-server" keyPassword="@mules0ft2o22 " password="@mules0ft2o22 " />
+			</tls:context>
+		</http:listener-connection>
+    </http:listener-config>
+    <apikit:config name="hc-exp-loyalty-api-config" api="hc-exp-loyalty-api.raml" outboundHeadersMapName="outboundHeaders" httpStatusVarName="httpStatus" />
+    <http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="c3a80bff-c403-49ad-bd14-dea869e53276" >
+		<http:request-connection host="localhost" />
+	</http:request-config>
+	<flow name="hc-exp-loyalty-api-main">
+        <http:listener config-ref="hc-exp-loyalty-api-httpListenerConfig" path="/api/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers><![CDATA[#[attributes.headers default {}]]]></http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body><![CDATA[#[payload]]]></http:body>
+                <http:headers><![CDATA[#[vars.outboundHeaders default {}]]]></http:headers>
+            </http:error-response>
+        </http:listener>
+        <tracking:transaction doc:name="Set Transaction Id" doc:id="5a9ee215-9887-4c6b-aebf-4adf056f5575" id="#[attributes.headers.'x-transaction-id' default uuid()]"/>
+		<apikit:router config-ref="hc-exp-loyalty-api-config" />
+    </flow>
+    <flow name="put:\loyalty\member\update-password\(frequent-flyer):application\json:hc-exp-loyalty-api-config">
+        <logger level="INFO" doc:name="Debut Log" doc:id="7e938f75-1764-4da7-901e-c4f6a50fadc9" message="EXP-LOYALTY-MEMBER-UPDATE-MAIN-FLOW-DEBUT" />
+		<set-variable value="#[attributes.headers.'x-correlation-id' default correlationId]" doc:name="Set correlationid" doc:id="7ce4e5f5-b59a-4fb4-b06a-2ff3b7d67efd" variableName="correlationid" />
+		<flow-ref doc:name="member-update-password-process" doc:id="63d702ed-e388-49ec-b131-f9e9ea71bac4" name="member-update-password-process"/>
+		<logger level="INFO" doc:name="Fin Log" doc:id="3e0a6835-bfc5-4a37-b728-bb92bbc95796" message="EXP-LOYALTY-MEMBER-UPDATE-MAIN-FLOW-FIN" />
+    </flow>
+    <flow name="put:\loyalty\member\update\(frequent-flyer):application\json:hc-exp-loyalty-api-config">
+        <logger level="INFO" doc:name="Debut Log" doc:id="24f7d451-b0cf-49ce-ba7f-aa51d5bb090c" message="EXP-LOYALTY-MEMBER-UPDATE-FREQUENT-FLYER-MAIN-FLOW-DEBUT"/>
+		<set-variable value="#[attributes.headers.'x-correlation-id' default correlationId]" doc:name="Set correlationid" doc:id="46a6cf44-67eb-459b-921d-e68a06cb2201" variableName="correlationid"/>
+		<flow-ref doc:name="member-update-profile-process" doc:id="e8443cd0-d5fd-4d28-8dcc-f7266696e1c3" name="member-update-profile-process"/>
+		<logger level="INFO" doc:name="Fin Log" doc:id="03d7f0be-3300-4e7d-948d-5f29d96af2e3" message="EXP-LOYALTY-UPDATE-FREQUENT-FLYER-MAIN-FLOW-FIN" />
+    </flow>
+    <flow name="get:\health-check:hc-exp-loyalty-api-config">
+        <ee:transform>
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  status: "UP",
+  apiName: "exp-hello-world-api",
+  apiVersion: "v1",
+  dependencies: [
+    {
+      status: "UP",
+      apiName: "sys-hello-api",
+      apiVersion: "v1"
+    }, 
+    {
+      status: "UP",
+      apiName: "sys-world-api",
+      apiVersion: "v1"
+    }
+  ]
+}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+    <flow name="get:\loyalty\member\miles-history\(frequent-flyer):hc-exp-loyalty-api-config">
+		<logger level="INFO" doc:name="Debut Log" doc:id="58760830-df2a-449c-96c0-92002fb7f0b7" message="EXP-LOYALTY-MEMBER-MILES-MAIN-FLOW-DEBUT" />
+		<ee:transform doc:name="Init variables" doc:id="30c7696a-bece-495a-be7a-02229aa72cb6">
+            <ee:message />
+            <ee:variables>
+                <ee:set-variable variableName="frequent-flyer"><![CDATA[attributes.uriParams.'frequent-flyer']]></ee:set-variable>
+                <ee:set-variable variableName="sessionId"><![CDATA[attributes.headers.'session-id' default '']]></ee:set-variable>
+                <ee:set-variable variableName="limit"><![CDATA[attributes.queryParams.'limit' as Number default 10]]></ee:set-variable>
+                <ee:set-variable variableName="offset"><![CDATA[attributes.queryParams.'offset' as Number default 0]]></ee:set-variable>
+            </ee:variables>
+        </ee:transform>
+		<set-variable value="#[attributes.headers.'x-correlation-id' default correlationId]" doc:name="Set correlationid" doc:id="f3b3be98-f176-4a0a-b291-6be441ea5b44" variableName="correlationid" />
+		<flow-ref doc:name="register-member.xml" doc:id="6c4b3e38-d54b-49e8-ae86-a442b15ac547" name="miles-history-process"/>
+		<logger level="INFO" doc:name="Fin Log" doc:id="c820cdc6-a978-4051-b0ec-87a1b382fd12" message="EXP-LOYALTY-MEMBER-MILES-MAIN-FLOW-FIN" />
+    </flow>
+	<flow name="post:\loyalty\member\login:application\json:hc-exp-loyalty-api-config" doc:id="52d0c283-72da-4c89-b910-6e889a527848">
+		<logger level="INFO" doc:name="Debut Log" doc:id="bd82d51d-36b9-43af-a71a-b814233b67ec" message="EXP-LOYALTY-MEMBER-LOGIN-MAIN-FLOW-DEBUT" />
+		<set-variable value="#[attributes.headers.'x-correlation-id' default correlationId]" doc:name="Set correlationid" doc:id="f6be8b14-57a1-4d97-bfc4-893935362a87" variableName="correlationid" />
+		<flow-ref doc:name="member-login-process" doc:id="d63c030d-5c72-4b9b-b5d8-ca536563bfe3" name="member-login-process"/>
+		<logger level="INFO" doc:name="Fin Log" doc:id="d0c25db0-6670-42e6-9b27-bc623426c542" message="EXP-LOYALTY-MEMBER-LOGIN-MAIN-FLOW-FIN" />
+    </flow>
+    <flow name="post:\loyalty\member\register:application\json:hc-exp-loyalty-api-config">
+<logger level="INFO" doc:name="Debut Log" doc:id="0b771a03-98ff-4f18-a17a-6c551206d724" message="EXP-LOYALTY-MEMBER-REGISTER-MAIN-FLOW-DEBUT" />
+		<set-variable value="#[attributes.headers.'x-correlation-id' default correlationId]" doc:name="Set correlationid" doc:id="0b97ba47-f2e5-419c-ac11-e69fd624c5e7" variableName="correlationid" />
+		<flow-ref doc:name="member-register-process" doc:id="68eb600e-c042-4d38-a7c1-8db2b9784831" name="member-register-process"/>
+		<logger level="INFO" doc:name="Fin Log" doc:id="dabe01e4-0ab1-4902-9922-40638cdbab3c" message="EXP-LOYALTY-MEMBER-REGISTER-MAIN-FLOW-FIN" />
+		<!-- [STUDIO:"Transform Message"]        <ee:transform>
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+{
+  baseMiles: "0",
+  birthDate: "2011-02-25T00:00:00",
+  bonusMiles: "1000",
+  communicationPreferenceList: null,
+  communityDescription: null,
+  currentBalance: "1000",
+  currentStarTier: null,
+  currentStarTierDescription: null,
+  currentTier: "BASE",
+  currentTierBalance: "0",
+  currentTierDescription: "TERANGA IVORY",
+  currentTierExpDate: "2034-12-31T00:00:00",
+  emailAddress: "usertest11@company.com",
+  enrolDate: "2024-01-15T00:00:00+02:00",
+  enrolSource: "ONL",
+  expiredMiles: "0",
+  expiryDate: null,
+  forcePasswordChange: "Y",
+  gender: "M",
+  givenNames: "User13 Test13",
+  isClaim: false,
+  issueCountry: "SN",
+  issueDate: "2015-02-25T00:00:00",
+  language: "fr",
+  memberType: "INDV",
+  monthlyIncome: "0.0",
+  nationalIdNum: "123456789",
+  nationality: "SN",
+  newMembershipNumber: "49030161423",
+  nextExpiryDate: "2027-12-31T00:00:00+02:00",
+  nextExpiryUnits: "1000",
+  nextTierDescription: "TERANGA SILVER",
+  nextTierPoints: "80",
+  nextTierType: "SILV",
+  nickName: "Surnon Deuxieme Pr\ufffdNom",
+  notifyType: "EPOS",
+  passortNum: "mypassportnumber14",
+  patronymic: "Surnon Deuxieme Pr\ufffdNom",
+  personTelephone: {
+    auditDate: "2024-01-15T18:43:41+02:00",
+    auditUser: "User13 Test13",
+    cis: "834802",
+    countryCode: "+221",
+    phoneable: false,
+    phoneableYN: "NO",
+    smsable: true,
+    smsableYN: "YES",
+    telAsString: "(+221)771234568",
+    telephoneCode: null,
+    telephoneExtension: null,
+    telephoneNumber: "771234568",
+    telephoneType: "CELL"
+  },
+  preferenceList: null,
+  previousStatementBalance: "0",
+  previousStatementDate: "20240115",
+  productDesc: "TERANGA Programme",
+  productId: "FFHC",
+  spouseBalance: "0",
+  spouseMpacc: null,
+  statusCode: "STPR",
+  statusDescription: "Prospect",
+  stayTierPoints: "0",
+  surname: "Usertest 13",
+  title: "MR",
+  tokenBalance: "0",
+  tokenList: null,
+  usedMiles: "0",
+  virtualCard: "https://ffhcqa.loyaltyplus.aero/ffhc/LPVirtualCard?sess=11329",
+  referal: null,
+  verificationStatus: "STPN",
+  verificationStatusDescr: null,
+  deactivateDate: null,
+  fieldValue: null,
+  referalList: null,
+  countryResiding: null,
+  cityResiding: null,
+  personAddresses: [
+    {
+      addressType: "EPOS",
+      addressTypeDesc: "Email Address",
+      auditDate: "2024-01-15T18:43:41+02:00",
+      auditUser: "User13 Test13",
+      cis: "834802",
+      city: null,
+      country: null,
+      countryDesc: null,
+      district: null,
+      landmark: null,
+      line1: "usertest11@company.com",
+      line2: null,
+      line3: null,
+      mailPreference: false,
+      mailPreferenceYN: "N",
+      mailable: true,
+      mailableYN: "Y",
+      postalCode: null,
+      province: null,
+      returnToSenderCount: "0",
+      suburb: null
+    }, 
+    {
+      addressType: "POHT",
+      addressTypeDesc: null,
+      auditDate: "2024-01-15T18:43:41+02:00",
+      auditUser: "User13 Test13",
+      cis: "834802",
+      city: "Thies",
+      country: "SN",
+      countryDesc: "Senegal",
+      district: null,
+      landmark: null,
+      line1: "123",
+      line2: "Flat 1",
+      line3: "My Street",
+      mailPreference: true,
+      mailPreferenceYN: "Y",
+      mailable: true,
+      mailableYN: "Y",
+      postalCode: "21000",
+      province: "Thies",
+      returnToSenderCount: "0",
+      suburb: "District"
+    }
+  ],
+  beneficiariesList: {
+    Passenger: {
+      membershipNumber: "1002387551",
+      paxName: "User13 Test13",
+      paxSurname: "Usertest 13",
+      paxTitle: "MR",
+      paxType: "Adult"
+    }
+  }
+}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform> [STUDIO] -->
+    </flow>
+</mule>

@@ -1,0 +1,13 @@
+ascs:
+  memberProfile:
+    url: "https://hcloyality.sandbox.szn.sn/Loyalty/sita/MemberProfile?wsdl"
+    service: "MemberProfileService"
+    port: "MemberProfileServicePort"
+    address: "https://ffhcqa.loyaltyplus.aero/Loyalty/sita/MemberProfile"
+  apiautodiscovery: "2088271"
+  
+  memberUtils:
+    url: "https://hcloyality.sandbox.szn.sn/Loyalty/sita/MemberUtils?wsdl"
+    service: "MemberUtilsService"
+    port: "MemberUtilsServicePort"
+    address: "https://ffhcqa.loyaltyplus.aero/Loyalty/sita/MemberUtils"

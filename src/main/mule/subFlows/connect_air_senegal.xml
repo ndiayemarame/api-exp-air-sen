@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<flow name="register_member_soapFlow" doc:id="009f8432-7a0a-48c2-a563-2b1b3954f094" >
+		<logger level="INFO" doc:name="Debut Log pour insertion données dans Loyalty" doc:id="85988bd6-5c43-469d-a0d8-02ec6e13f991" message="transactionID: #[vars.transactionid], correlationID: #[vars.correlationid],message: Debut appel SOAP  pour enregistrement nouveau membre Loyalty, payload: #[payload]"/>
+	</flow>
+	<flow name="update_password_soapFlow" doc:id="f34ac045-58bd-40bc-8d0f-b0efb7e359d9" >
+		<logger level="INFO" doc:name="Debut Log pour update password dans Loyalty" doc:id="a89c83a3-957f-4e3e-8f76-fda562783271" message="transactionID: #[vars.transactionid], correlationID: #[vars.correlationid],message: Debut appel SOAP  pour enregistrement nouveau membre Loyalty, payload: #[payload]" />
+	</flow>
+	<flow name="update_profile_soapFlow" doc:id="b317d70c-1636-444c-acfc-0b2f25527da2" >
+		<logger level="INFO" doc:name="Debut Log pour update password dans Loyalty" doc:id="6c55b07d-9e86-48b3-8f3f-3d41e9bd0af3" message="transactionID: #[vars.transactionid], correlationID: #[vars.correlationid],message: Debut appel SOAP  pour enregistrement nouveau membre Loyalty, payload: #[payload]" />
+	</flow>
+</mule>

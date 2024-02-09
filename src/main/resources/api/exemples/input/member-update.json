@@ -1,0 +1,23 @@
+{
+  "title": "MR",
+  "gender": "M",
+  "issueCountry": "SN",
+  "issueDate": "2019-02-25",
+  "language": "en",
+  "personAddress": {
+    "city": "city",
+    "country": "ZA",
+    "line1": "123",
+    "line2": "Flat 1",
+    "line3": "My Street",
+    "mailPreference": false,
+    "postalCode": "210001",
+    "province": "Thies",
+    "suburb": "District"
+  },
+  "personTelephone": {
+    "countryCode": "+222",
+    "telephoneNumber": "77145454542",
+    "telephoneType": "CELL"
+  }
+}

@@ -1,0 +1,18 @@
+#%RAML 1.0 DataType
+
+type: object
+additionalProperties: false
+description: This is generic health check dependency data model
+properties: 
+  status:
+    type: string
+    example: "UP"
+  apiName: 
+    type: string
+    example: "hc-sys-loyalty-api"
+  apiVersion:
+    type: string
+    example: "v1"
+  dependencies:
+    type: health-check-dependency[]
+    required: false

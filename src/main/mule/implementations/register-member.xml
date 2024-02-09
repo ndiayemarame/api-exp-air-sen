@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:validation="http://www.mulesoft.org/schema/mule/validation" xmlns:wsc="http://www.mulesoft.org/schema/mule/wsc"
+	xmlns:apikit-soap="http://www.mulesoft.org/schema/mule/apikit-soap"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/apikit-soap http://www.mulesoft.org/schema/mule/apikit-soap/current/mule-apikit-soap.xsd
+http://www.mulesoft.org/schema/mule/wsc http://www.mulesoft.org/schema/mule/wsc/current/mule-wsc.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<flow name="member-register-process" doc:id="5588a7a7-735a-4484-84a5-251389b23da2">
+		<logger level="INFO" doc:name="Debut Log" doc:id="1f2af6bd-43ee-42ce-a7bb-f04eeec14911" message='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	transactionId: vars.transactionid,&#10;	correlationId: vars.correlationId,&#10;	message: "Debut flow recuperation infod membre Loyalty",&#10;	payload: payload&#10;	&#10;}]'/>
+		<validation:is-not-null doc:name="Payload Is not null" doc:id="3394bb74-1931-4a25-9b48-77f53d2eec94" value="#[payload]"/>
+		<http:request method="POST" doc:name="Call Sys Loyalty API" doc:id="58d528dc-ec88-4b95-98fb-23c0094044bd" config-ref="HTTP_Request_configuration1" url="${sys-loyalty.url}/register">
+			<ee:repeatable-file-store-stream inMemorySize="5" bufferUnit="MB" />
+		</http:request>
+		<logger level="INFO" doc:name="Fin Log" doc:id="4232c84b-ec7a-4d82-90db-150b8583e9cd" message='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	transactionId: vars.transactionid,&#10;	correlationId: vars.correlationId,&#10;	message: "fin flow recuperation infod membre Loyalty",&#10;	payload: payload&#10;	&#10;}]'/>
+		<error-handler >
+			<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="de07bec3-ef3c-4f01-aef3-5cd022ae0199" type="ANY">
+				<ee:transform doc:name="Transform Message" doc:id="ee4ed972-e5f0-48c3-a153-7d17fa2ed2a1" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+error.muleMessage.payload]]></ee:set-payload>
+					</ee:message>
+					<ee:variables >
+					</ee:variables>
+				</ee:transform>
+				<logger level="INFO" doc:name="Logger" doc:id="4efafcf2-7b6f-4ec2-b142-9b93808dfd78" message="#[%dw 2.0&#10;output application/json&#10;---&#10;payload]" />
+<set-variable value="#[payload.code]" doc:name="httpStatus" doc:id="e0d483c3-f374-41cb-9e48-32435e756eb3" variableName="httpStatus"/>
+								<logger level="INFO" doc:name="Logger" doc:id="563772d6-b613-48bd-824e-4a42e859ff72" message="#[vars.httpStatus]" />
+			</on-error-propagate>
+		</error-handler>
+    
+</flow>
+	</mule>

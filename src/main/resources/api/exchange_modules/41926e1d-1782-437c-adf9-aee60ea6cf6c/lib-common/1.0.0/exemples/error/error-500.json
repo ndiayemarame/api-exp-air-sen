@@ -1,0 +1,7 @@
+{
+  "code": 500,
+  "message": "Internal Server Error",
+  "description": "Optional Error description",
+  "referenceId": "486471ed-c075-48bd-b90f-0b28e58f61c9",
+  "dateTime": "2021-01-01T12:00:00.000Z"
+}

@@ -1,0 +1,114 @@
+#%RAML 1.0
+title: Air Senegal experience API
+mediaType:
+  - application/json
+protocols:
+  - HTTPS
+
+uses:
+  member-type: exchange_modules/41926e1d-1782-437c-adf9-aee60ea6cf6c/lib-air-senegal/1.0.2/lib-air-senegal.raml
+  commons: exchange_modules/41926e1d-1782-437c-adf9-aee60ea6cf6c/lib-common/1.0.0/lib-common.raml
+
+/health-check:
+  get:
+    is: [commons.health-check]
+    securedBy: [commons.BasicAuth]
+    description: Health check endpoint for functional monitoring
+    displayName: Health check endpoint for functional monitoring
+
+/loyalty:
+  /member:
+    /register:
+      post:
+        is: [commons.error-common-handle, commons.traceable]
+        securedBy: [commons.BasicAuth]
+        body:
+          application/json:
+            type: member-type.member-type
+            example: !include exemples/input/member-registration.json
+        responses:
+          201:
+            headers:
+              session-id:
+                type: string
+                required: true
+                example: 75373a43-f156-40ae-bfcb-bbd18e88e5d6
+            body:
+              application/json:
+                type: object
+                example: !include exemples/output/member-registration.json
+                
+    /login:
+      description: Equal to MemberProfileRetrieve
+      post:
+        is: [commons.error-common-handle, commons.traceable]
+        securedBy: [commons.BasicAuth]
+        body:
+          application/json:
+            type: member-type.member-password
+            example: !include exemples/input/member-login.json
+        responses:
+          200:
+            headers:
+              session-id:
+                type: string
+                required: true
+                example: 75373a43-f156-40ae-bfcb-bbd18e88e5d6
+            body:
+              application/json:
+                type: object
+                example: !include exemples/output/member-login.json
+
+    /update/{frequent-flyer}:
+      description: Update member's profile
+      put:
+        is: [commons.error-common-handle, commons.traceable]
+        securedBy: [commons.BasicAuth]
+        headers:
+          session-id:
+            type: string
+            required: true
+            example: 75373a43-f156-40ae-bfcb-bbd18e88e5d6
+        body:
+          application/json:
+            type: object
+            example: !include exemples/input/member-update.json
+        responses:
+          200:
+            body:
+              application/json:
+                type: object
+                example: !include exemples/output/member-update.json
+
+
+    /update-password/{frequent-flyer}:
+      description: Update member's password
+      put:
+        is: [commons.error-common-handle, commons.traceable]
+        securedBy: [commons.BasicAuth]
+        body:
+          application/json:
+            type: member-type.member-password
+            example: !include exemples/input/member-update-password.json
+        responses:
+          200:
+            headers:
+              session-id:
+                type: string
+                required: true
+                example: 75373a43-f156-40ae-bfcb-bbd18e88e5d6
+            body:
+              application/json:
+                type: object
+                example: !include exemples/output/member-update-password.json
+    /miles-history/{frequent-flyer}:
+      description: Claming-mile
+      get:
+        is: [commons.error-common-handle, commons.traceable]
+        securedBy: [commons.BasicAuth]
+        responses:
+          200:
+            body:
+              application/json:
+                type: object[]
+                example: !include exemples/output/member-miles-history.json

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:validation="http://www.mulesoft.org/schema/mule/validation"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd">
+	
+	<flow name="member-login-process" doc:id="4a629ee5-54b1-4794-8591-2a8f6deb9b1f">
+        
+        <logger level="INFO" doc:name="Debut Log" doc:id="5da9b333-227c-4748-a766-93ec4b9469d1" message='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	transactionId: vars.transactionid,&#10;	correlationId: vars.correlationId,&#10;	message: "Debut flow recuperation infod membre Loyalty",&#10;	payload: payload&#10;	&#10;}]' />
+		
+        
+<validation:is-not-null doc:name="Is payload not null" doc:id="0b93bc91-a759-4760-9073-8a8ce7e6eb9a" value="#[payload]"/>
+		<http:request method="POST" doc:name="Call Sys Loyalty API" doc:id="1a46408e-7303-4cbb-be52-9b2872a9caa2" config-ref="HTTP_Request_configuration1" url="${sys-loyalty.url}/login"/>
+		<logger level="INFO" doc:name="Logger" doc:id="d20e3619-b746-4f76-afea-10d425def4ea" message="#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	&quot;session-id&quot;: attributes.headers.'session-id',&#10;	&quot;all headers&quot;: attributes.headers&#10;}]"/>
+		<logger level="INFO" doc:name="Fin Log" doc:id="17f3549f-d404-44fc-a43e-c50f439a2832" message='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	transactionId: vars.transactionid,&#10;	correlationId: vars.correlationId,&#10;	message: "Debut flow recuperation infod membre Loyalty",&#10;	payload: payload&#10;	&#10;}]' />
+		<!-- [STUDIO:"Transform Message"]        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+{
+  accessList: [
+    {
+      access: true,
+      functionCode: "ACT",
+      functionDescription: null
+    }, 
+    {
+      access: true,
+      functionCode: "AWRS",
+      functionDescription: null
+    }, 
+    {
+      access: true,
+      functionCode: "AWRO",
+      functionDescription: null
+    }, 
+    {
+      access: true,
+      functionCode: "MEMB",
+      functionDescription: null
+    }
+  ],
+  personAddresses: [
+    {
+      addressType: "EPOS",
+      addressTypeDesc: "Email Address",
+      auditDate: "2024-01-15T15:22:51+02:00",
+      auditUser: "User11 Test11",
+      cis: "834800",
+      city: null,
+      country: null,
+      countryDesc: null,
+      district: null,
+      landmark: null,
+      line1: "usertest11@company.com",
+      line2: null,
+      line3: null,
+      mailPreference: false,
+      mailPreferenceYN: "N",
+      mailable: true,
+      mailableYN: "Y",
+      postalCode: null,
+      province: null,
+      returnToSenderCount: "0",
+      suburb: null
+    }, 
+    {
+      addressType: "POHT",
+      addressTypeDesc: null,
+      auditDate: "2024-01-15T15:22:51+02:00",
+      auditUser: "User11 Test11",
+      cis: "834800",
+      city: "Thies",
+      country: "SN",
+      countryDesc: "Senegal",
+      district: null,
+      landmark: null,
+      line1: "123",
+      line2: "Flat 1",
+      line3: "My Street",
+      mailPreference: true,
+      mailPreferenceYN: "Y",
+      mailable: true,
+      mailableYN: "Y",
+      postalCode: "21000",
+      province: "Thies",
+      returnToSenderCount: "0",
+      suburb: "District"
+    }
+  ],
+  baseMiles: "0",
+  beneficiariesList: {
+    Passenger: {
+      membershipNumber: "1002387536",
+      paxName: "User11 Test11",
+      paxSurname: "Usertest 11",
+      paxTitle: "MR",
+      paxType: "Adult"
+    }
+  },
+  birthDate: "2011-02-25T00:00:00",
+  bonusMiles: "1000",
+  communityId: "FFHC",
+  currentBalance: "1000",
+  currentTier: "BASE",
+  currentTierBalance: "0",
+  currentTierDescription: "TERANGA IVORY",
+  currentTierExpDate: "2034-12-31T00:00:00",
+  emailAddress: "usertest11@company.com",
+  enrolDate: "2024-01-15T00:00:00+02:00",
+  enrolSource: "ONL",
+  expiredMiles: "0",
+  forcePasswordChange: "N",
+  gender: "M",
+  givenNames: "User11 Test11",
+  isClaim: false,
+  issueCountry: "SN",
+  issueDate: "2015-02-25T00:00:00",
+  language: "fr",
+  memberType: "INDV",
+  monthlyIncome: "0.0",
+  nationalIdNum: "123456789",
+  nationality: "SN",
+  newMembershipNumber: "49030161401",
+  nextExpiryDate: "2027-12-31T00:00:00+02:00",
+  nextExpiryUnits: "1000",
+  nextTierDescription: "TERANGA SILVER",
+  nextTierPoints: "80",
+  nextTierType: "SILV",
+  nickName: "Surnon Deuxieme Pr\ufffdNom",
+  notifyType: "EPOS",
+  passortNum: "mypassportnumber11",
+  patronymic: "Surnon Deuxieme Pr\ufffdNom",
+  personTelephone: {
+    auditDate: "2024-01-15T15:22:51+02:00",
+    auditUser: "User11 Test11",
+    cis: "834800",
+    countryCode: "+221",
+    phoneable: false,
+    phoneableYN: "NO",
+    smsable: true,
+    smsableYN: "YES",
+    telAsString: "(+221)771234568",
+    telephoneCode: null,
+    telephoneExtension: null,
+    telephoneNumber: "771234568",
+    telephoneType: "CELL"
+  },
+  previousStatementDate: "20240115",
+  productDesc: "TERANGA Programme",
+  productId: "FFHC",
+  spouseBalance: "0",
+  statusCode: "STPR",
+  statusDescription: "Prospect",
+  stayTierPoints: "0",
+  surname: "Usertest 11",
+  title: "MR",
+  tokenBalance: "0",
+  usedMiles: "0"
+} as Object {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform> [STUDIO] -->
+		<error-handler >
+			<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="e0fbfd52-e185-43ea-b098-b6a37ce0ccad" >
+				<ee:transform doc:name="Transform Message" doc:id="76c75873-156c-4d25-9a14-172603c120f7" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+error.muleMessage.payload]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+				<logger level="INFO" doc:name="Logger" doc:id="d2c57240-97b7-4325-ba2a-3c515b18993f" message="#[payload]"/>
+				<set-variable value="#[payload.code]" doc:name="Set Variable" doc:id="607c6445-6a4c-428a-81cf-e02ec17cd664" variableName="httpStatus"/>
+			</on-error-propagate>
+		</error-handler>
+    
+</flow>
+    
+	</mule>

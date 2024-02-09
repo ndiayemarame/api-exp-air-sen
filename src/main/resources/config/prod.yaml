@@ -1,0 +1,15 @@
+https:
+  port: "8081"
+  host: "0.0.0.0"
+  
+http:
+  port: "8081"
+  host: "0.0.0.0"
+  
+#Sys Loyalty API
+sys-loyalty:
+  #url: "http://localhost:8081/api/loyalty/member"
+  url: "http://ase-dev-sapi.de-c1.eu1.cloudhub.io/api/loyalty/member"
+ascs:
+  apiId: "32c781f9c073fca863149890a33c30d9"
+  uniqueId: "32c781f9c073fca863149890a33c30d9"

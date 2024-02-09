@@ -1,0 +1,39 @@
+{
+  "memberPreferredLanguage": "en",
+  "newPassword": "@**Za$%^&*3vc!",
+  "password": "@**Za$%^&*3vc!",
+  "title": "MR",
+  "givenNames": "User9 Test9",
+  "surname": "UserTest 8",
+  "nickName": "Surnon Deuxieme prénom",
+  "gender": "M",
+  "emailAddress": "usertest9@company.com",
+  "birthDate": "2011-02-25",
+  "issueCountry": "SN",
+  "issueDate": "2015-02-25",
+  "language": "fr",
+  "nationalIdNum": "123456789",
+  "nationality": "SN",
+  "notifyType": "EMAIL",
+  "passortNum": "mypassportnumber09",
+  "personAddress": {
+    "addressType": "POHT",
+    "city": "Thies",
+    "country": "SN",
+    "line1": "123",
+    "line2": "Flat 1",
+    "line3": "My Street",
+    "mailPreference": true,
+    "mailable": true,
+    "postalCode": "21000",
+    "province": "Thies",
+    "suburb": "District"
+  },
+  "personTelephone": {
+    "countryCode": "+221",
+    "phoneable": false,
+    "smsable": true,
+    "telephoneNumber": "771234568",
+    "telephoneType": "CELL"
+  }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway"
+	xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+	xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd 
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd">
+	<http:request-config name="HTTP_Request_configuration1" doc:name="HTTP Request configuration" doc:id="fdcb6b12-786f-4212-88d3-b3f1246a80cb" >
+		<http:request-connection host="${systems.host}" connectionIdleTimeout="60000"/>
+	</http:request-config>
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="63e8e876-7773-4ca4-9b29-6f57c19d4719" file="config/${env}.yaml" key="${enc.key}" />
+	<configuration-properties doc:name="Configuration properties" doc:id="01a6d820-e114-42fa-887b-543349ca92da" file="config/common.yaml" />
+	<configuration-properties doc:name="Configuration properties" doc:id="1bea211c-5c32-40c1-a5f2-1269148f0365" file="config/${env}.yaml" />
+	<configuration doc:name="Configuration" doc:id="14094a51-af2d-4887-b0a7-0a44ac3cfe74" defaultErrorHandler-ref="global-error-handlerError_Handler" />
+	<api-gateway:autodiscovery apiId="${ascs.apiautodiscovery}" ignoreBasePath="true" doc:name="API Autodiscovery" doc:id="817ac482-10ac-4094-8832-646e984c9f13" flowRef="hc-exp-loyalty-api-main" />
+	<global-property doc:name="Global Property" doc:id="fac932e8-287a-41fc-9ada-c1bdb74ec45e" name="env" value="dev" />
+	<global-property doc:name="Global Property" doc:id="9e3d1926-f7fb-401d-a4f0-b1488ed98e7e" name="enc.key" value="7}H{XV2msC~9sm7@" />
+</mule>

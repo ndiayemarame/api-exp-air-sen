@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:validation="http://www.mulesoft.org/schema/mule/validation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<flow name="member-update-profile-process" doc:id="dd51403f-a50f-4929-85be-5b577153facf">
+		<logger level="INFO" doc:name="Debut Log" doc:id="23dfab9f-6119-4638-b28e-dc82a29c37c7" message='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	transactionId: vars.transactionid,&#10;	correlationId: vars.correlationId,&#10;	message: "Debut flow update password profile Loyalty",&#10;	payload: payload&#10;	&#10;}]'/>
+		<validation:is-not-null doc:name="Is Payload not null" doc:id="68ee8a2e-8fd6-4542-b7a6-665842629035" value="#[payload]"/>
+		<http:request method="PUT" doc:name="Call Sys Loyalty API" doc:id="8589b186-5e98-48e9-b546-7f052585c40a" config-ref="HTTP_Request_configuration1" url="#[Mule::p('sys-loyalty.url') as String ++ &quot;/update/&quot; ++ attributes.uriParams.'frequent-flyer']">
+			<http:headers ><![CDATA[#[output application/json
+---
+{
+	"session-id" : attributes.headers.'session-id'
+}]]]></http:headers>
+		</http:request>
+		<logger level="INFO" doc:name="Fin Log" doc:id="4d9e4907-4692-433c-b9e5-cb9fed5cd53c" message='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	transactionId: vars.transactionid,&#10;	correlationId: vars.correlationId,&#10;	message: "Fin flow update password profile Loyalty",&#10;	payload: payload&#10;	&#10;}]' />
+		<error-handler >
+			<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="b1b5ae59-033f-48d3-ad32-123bcc208b5f" >
+				<ee:transform doc:name="Transform Message" doc:id="288bdbe3-ea41-4cf8-ba95-09329af77255" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+error.muleMessage.payload
+]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+				<set-variable value="#[payload.code]" doc:name="httpStatus" doc:id="65c72ec1-2702-4da0-b7e4-77520d5e19d0" variableName="httpStatus"/>
+			</on-error-propagate>
+		</error-handler>
+    
+</flow>
+	</mule>

@@ -1,0 +1,53 @@
+#%RAML 1.0 DataType
+
+type: object
+description: Define member address
+properties:
+  addressType:
+    description: This is the code for the address specified.
+    type: string
+    enum: [POHT, POST, HOST]
+    required: true
+    default: POHT
+  city:
+    description: The city as specified in the address detail.
+    type: string
+    required: true
+  country:
+    description: The country as specified in the address detail. Codes are returned in this field.
+    type: string
+    pattern: ^[A-Z]{2,3}$
+    example: SN
+    required: true
+  line1:
+    description: Line 1 of the specified address. House Number/Flat Number
+    type: string
+    required: true
+  line2:
+    description: Line 2 of the specified address. House /Flat Name
+    type: string
+    required: true
+  line3:
+    description: Line 3 of the specified address. Address Street
+    type: string
+    required: true
+  mailPreference:
+    description: Indicator to specify if this address is the Member’s preferred contact method.
+    type: boolean
+    required: false
+  mailable:
+    description: Indicator to specify if this address can be used to contact the Member on.
+    type: boolean
+    required: false
+  postalCode:
+    description: The Postal Code as specified in the address detail.
+    type: string
+    required: true
+  province:
+    description: The Province/State as specified in the address detail.
+    type: string
+    required: true
+  suburb:
+    description: The Suburb as specified in the address detail.
+    type: string
+    required: false

@@ -1,0 +1,18 @@
+#%RAML 1.0 Library
+usage: Provides a collection of common resources, traits types and securitySchemes for use in API Specifications
+uses:
+  response-types: libraries/responses-types.raml
+
+securitySchemes:
+  BasicAuth:
+    type: Basic Authentication
+    displayName: basic-auth
+    description: This API supports Basic Authentication through standard headers
+
+traits:
+  client-id-required: !include traits/client-id-requirement.raml
+  error-common-handle: !include traits/error-message.raml
+  traceable: !include traits/traceable.raml
+  health-check: !include traits/health-check.raml
+  pageable: !include traits/pageable.raml
+  sortable: !include traits/sortable.raml

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<error-handler name="global-error-handlerError_Handler" doc:id="37198874-15fb-4bec-8d6b-8eea86236f23" >
+		<on-error-propagate type="APIKIT:BAD_REQUEST" enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="743daae0-33d8-4e42-a8a5-ed5830be6e35" >
+			<set-variable value="#[400]" doc:name="Set HTTP Status - 400" doc:id="a4bbc5c1-d81a-41fb-b74a-9bfb22977853" variableName="httpStatus"/>
+			<set-variable value='Bad request' doc:name="set Error Message" doc:id="1278e3e2-7b95-46f7-bd45-c6d92be9bfc9" variableName="errorMessage"/>
+			<set-variable value='#[(((error.description default "" replace "[" with "") replace "]" with "") splitBy "\n")]' doc:name="Set Error Description" doc:id="515feb38-1d97-44e0-98a6-7b6a177552a8" variableName="errorDescription"/>
+			<flow-ref doc:name="global-prepare-error-response-sub-flow" doc:id="a578d787-4aa0-4bc8-858d-eae20245f9b9" name="error-responsesFlow"/>
+		</on-error-propagate> 
+		<on-error-propagate type="APIKIT:METHOD_NOT_ALLOWED" enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="bef21488-88e8-462e-971e-26c7372e023f" >
+			<set-variable value="#[405]" doc:name="Set HTTP Status - 405" doc:id="738c507e-bfda-4ed4-b493-ca88edd64bf5" variableName="httpStatus" />
+			<set-variable value='Method Not Allowed' doc:name="Set Error Message" doc:id="aa0b0c6b-a781-4192-be1c-fe5d208ae151" variableName="errorMessage"/>
+			<set-variable value="The method specified in the request is not allowed for this resource" doc:name="Set Error Description" doc:id="11983f8e-bbe8-4cd9-9576-4b24622c7744" variableName="errorDescription"/>
+			<flow-ref doc:name="global-prepare-error-response-sub-flow" doc:id="72c9520a-6dd9-4cf9-ae6c-d88d90b03431" name="error-responsesFlow"/>
+		</on-error-propagate>
+		<on-error-propagate type="APIKIT:NOT_ACCEPTABLE" enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="739a63a9-2bd5-4332-b763-6c3da15c692d" >
+			<set-variable value="#[406]" doc:name="Set HTTP Status - 406" doc:id="25f91d3c-026a-4ea8-bee0-3f3a78a30996" variableName="httpStatus" />
+      <set-variable value="Not Acceptable" doc:name="Set Error Message" doc:id="b6c601c1-cd8c-4ce9-ae25-732a6b97fe38" variableName="errorMessage"/>
+			<set-variable value="The resource identified by the request is not capable of generating response entities according to the request accept headers" doc:name="Set Error Description" doc:id="5cddce2c-a6f9-4c5c-aa6b-fcac5b880e59" variableName="errorDescription"/>
+			<flow-ref doc:name="global-prepare-error-response-sub-flow" doc:id="0f407663-5643-4b94-93be-3bc6b6f7bb2d" name="error-responsesFlow"/>
+		</on-error-propagate>
+		<on-error-propagate type="APIKIT:NOT_FOUND" enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="0816d756-ca08-4ed7-b882-e47bade4af9d" >
+			<set-variable value="#[404]" doc:name="Set HTTP Status - 404" doc:id="eebaa4da-0887-47ed-a143-ce52d45fdb16" variableName="httpStatus" />
+			<set-variable value="Not found" doc:name="Set Error Message" doc:id="deab174e-30e8-4216-b671-cd81bd7a2c52" variableName="errorMessage"/>
+			<set-variable value="The server has not found anything matching the Request-URI" doc:name="Set Error Description" doc:id="e15da01a-26bd-412b-8bcf-5f39c03966c9" variableName="errorDescription"/>
+			<flow-ref doc:name="global-prepare-error-response-sub-flow" doc:id="e67b14f1-3433-4e96-8a1a-f86f64093c3e" name="error-responsesFlow"/>
+		</on-error-propagate>
+		<on-error-propagate type="APIKIT:UNSUPPORTED_MEDIA_TYPE" enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="8ed44e76-788d-424e-af61-6aa3c894937a" >
+			<set-variable value="#[415]" doc:name="Set HTTP Status - 415" doc:id="99c05ef6-7b72-4a73-b468-45e9742d1a2d" variableName="httpStatus" />
+      <set-variable value="Unsupported media type" doc:name="Set Error Message" doc:id="36f060f3-9fe2-4c00-b2fe-1e66abccb17f" variableName="errorMessage"/>
+			<set-variable value="The server is refusing to service the request because the entity of the request is in a format not supported by the requested resource for the requested method" doc:name="Set Error Description" doc:id="74cd13ff-4e73-45b4-a1a4-aea938227545" variableName="errorDescription"/>
+			<flow-ref doc:name="global-prepare-error-response-sub-flow" doc:id="7db9e08c-6fa6-4367-92a6-d9790975e39a" name="error-responsesFlow"/>
+		</on-error-propagate>	
+		
+	</error-handler>
+	</mule>

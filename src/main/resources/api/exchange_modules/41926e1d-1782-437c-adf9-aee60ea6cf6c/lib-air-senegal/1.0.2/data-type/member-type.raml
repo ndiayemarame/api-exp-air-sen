@@ -1,0 +1,99 @@
+#%RAML 1.0 DataType
+
+type: object
+description: Define the member's model
+properties:
+  memberPreferredLanguage:
+    description: The two letter ISO code to identify the Member language.
+    type: string
+    enum: [en, fr]
+    example: en
+    default: en
+  newPassword:
+    description: The newPassword must be between 8 and 16 characters long, containing at least one alphabetic character, one numeric character and one special character.
+    type: string
+    pattern: ^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,17}$
+    required: true
+    example: =@*+ZA$%^&*3Va!
+  password:
+    description: The FFP Member’s password must be between 8 and 16 characters long, containing at least one alphabetic character, one numeric character and one special character.
+    type: string
+    pattern: ^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,16}$
+    required: true
+    example: =uWa@q86SS3vc!s
+  title:
+    description: The Member’s title
+    type: string
+    required: true
+    enum: [HE, HON, MR, MRS, MISS, MS, PROF, DOCT, OTHE]
+  givenNames:
+    description: The Member’s First Name as shown on his default profile.
+    type: string
+    required: true
+  surname:
+    description: The FFP Member’s Surname (Last Name)
+    type: string
+    required: true
+  nickName:
+    description: The Member’s Nickname of Known Name.
+    type: string
+    required: true
+  gender:
+    description: The Member’s Gender as specified in his Passport Detail.
+    type: string
+    required: true
+    minLength: 1
+    maxLength: 1
+    enum: [M, F]
+  emailAddress:
+    description: The Member’s Email address.
+    type: string
+    required: true
+    pattern: ^[_a-z0-9-]+(\.[_a-z0-9-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*(\.[a-z]{2,4})$
+    example: usertss14est@airsenegal.com
+  birthDate:
+    description: The Member’s Birthdate as per his profile data
+    type: date-only
+    required: true
+    example: 1995-01-25
+  issueCountry:
+    description: The Member’s Passport Issuance Country ISO code.
+    type: string
+    pattern: ^[A-Z]{2,3}$
+    example: SN
+    required: true
+  issueDate:
+    description: The Member’s Passport Issuance Date.
+    type: date-only
+    required: true
+    example: 2022-05-25
+  language:
+    description: The Member’s language
+    type: string
+    enum: [en, fr]
+    example: en
+  nationalIdNum:
+    description: The Member’s National Id number.
+    type: string
+    required: false
+    example: A152FRP54495
+  nationality:
+    description: The Member’s Nationality as specified in his Passport Details.
+    type: string
+    pattern: ^[A-Z]{2,3}$
+    example: SN
+    required: true
+  notifyType:
+    description: The method that the Member prefer to use for communication
+    type: string
+    enum: [EMAIL, SMS]
+    example: EMAIL
+  passortNum:
+    description: The Member’s Passport Number.
+    type: string
+    required: true
+  personAddress:
+    type: !include common/person-address.raml 
+  personTelephone:
+    type: !include common/person-telephone.raml
+

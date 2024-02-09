@@ -1,0 +1,62 @@
+[
+  {
+    "actValue": 221247,
+    "expDate": "2027-12-31T00:00:00+02:00",
+    "invoiceNumber": "FQTV",
+    "label": "Flight from Charles De Gaulle Paris to Blaise Diagne Intl Airport Dakar on flight (HC404/10JAN24)",
+    "loadDate": "2024-01-11T10:24:44+02:00",
+    "quantity": 1,
+    "tierPoints": 0,
+    "transactionDate": "2024-01-10T00:00:00+02:00",
+    "transactionPoints": 1845,
+    "transactionType": "Accrual"
+  },
+  {
+    "actValue": 0,
+    "expDate": "2027-12-31T00:00:00+02:00",
+    "invoiceNumber": "",
+    "label": "Teranga Diamond Tier Bonus Miles (Flight from Charles De Gaulle Paris to Blaise Diagne Intl Airport Dakar on flight (HC404/10JAN24))",
+    "loadDate": "2024-01-11T10:24:44+02:00",
+    "quantity": 1,
+    "tierPoints": 0,
+    "transactionDate": "2024-01-10T00:00:00+02:00",
+    "transactionPoints": 1845,
+    "transactionType": "Bonus"
+  },
+  {
+    "actValue": 33998,
+    "expDate": "2026-12-31T00:00:00+02:00",
+    "invoiceNumber": "FQTV",
+    "label": "Flight from Blaise Diagne Intl Airport Dakar to Charles De Gaulle Paris on flight (HC403/28DEC23)",
+    "loadDate": "2023-12-29T10:29:53+02:00",
+    "quantity": 1,
+    "tierPoints": 0,
+    "transactionDate": "2023-12-28T00:00:00+02:00",
+    "transactionPoints": 283,
+    "transactionType": "Accrual"
+  },
+  {
+    "actValue": 0,
+    "expDate": "2026-12-31T00:00:00+02:00",
+    "invoiceNumber": "",
+    "label": "Teranga Diamond Tier Bonus Miles (Flight from Blaise Diagne Intl Airport Dakar to Charles De Gaulle Paris on flight (HC403/28DEC23))",
+    "loadDate": "2023-12-29T10:29:53+02:00",
+    "quantity": 1,
+    "tierPoints": 0,
+    "transactionDate": "2023-12-28T00:00:00+02:00",
+    "transactionPoints": 283,
+    "transactionType": "Bonus"
+  },
+  {
+    "actValue": 337745,
+    "expDate": "2026-12-31T00:00:00+02:00",
+    "invoiceNumber": "FQTV",
+    "label": "Flight from Charles De Gaulle Paris to Blaise Diagne Intl Airport Dakar on flight (HC404/22DEC23)",
+    "loadDate": "2023-12-23T10:25:37+02:00",
+    "quantity": 1,
+    "tierPoints": 0,
+    "transactionDate": "2023-12-22T00:00:00+02:00",
+    "transactionPoints": 2816,
+    "transactionType": "Accrual"
+  }
+]

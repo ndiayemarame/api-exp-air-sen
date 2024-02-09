@@ -1,0 +1,21 @@
+  
+http:
+  port: "8081"
+  host: "0.0.0.0" 
+
+#Sys APIs host name
+systems:
+  host: "localhost"  
+https:
+  port: "8082"
+  host: "eu1.anyplatform.com"
+  username: "MLBousso"
+  password: "![XBoKiFRZ6hNaDatP9Pa06s0FXIs8pRbHg3GFnk8VdEM=]"
+
+#Sys Loyalty API
+sys-loyalty:
+  #url: "http://localhost:8081/api/loyalty/member"
+  url: "https://ase-dev-sapi.de-c1.eu1.cloudhub.io/api/loyalty/member"
+ascs:
+  apiId: "32c781f9c073fca863149890a33c30d9"
+  uniqueId: "32c781f9c073fca863149890a33c30d9"

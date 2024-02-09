@@ -1,0 +1,26 @@
+#%RAML 1.0 DataType
+
+type: object
+description: Define member phone number
+properties:
+  countryCode:
+    description: This is the country dialling code as specified by the Member.
+    type: string
+    required: true
+  phoneable:
+    description: Indicator to specify if this telephone number can be used to contact the Member.
+    type: boolean
+    default: false
+  smsable:
+    description: Indicator to specify if this telephone number can be used to SMS the Member.
+    type: boolean
+    default: false
+  telephoneNumber:
+    description: This is the telephone number.
+    type: string
+    required: true
+    example: "781234567"
+  telephoneType:
+    description: This is the code for the telephone number specified.
+    type: string
+    enum: [CELL, HOME, WORK, CELL, BFAX, WFAX, HOME1, HOME2, BUS1, BUS2, BUS3]
